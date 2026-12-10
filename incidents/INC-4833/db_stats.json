@@ -1,0 +1,34 @@
+{
+  "engine": "PostgreSQL 15",
+  "instance": "availability-db-primary",
+  "pool": {
+    "id": "pool",
+    "max_connections_app": 30,
+    "peak_in_use": 30,
+    "waiting_requests_peak": 214,
+    "saturated_from": "2026-11-18T09:33:00Z"
+  },
+  "replication_lag_s": 0.4,
+  "locks": [],
+  "slow_queries": [
+    {
+      "id": "Q1",
+      "first_seen": "2026-11-18T09:31:30Z",
+      "fingerprint": "SELECT * FROM room_inventory",
+      "calls_per_min": 540,
+      "mean_ms": 2100,
+      "mean_ms_before": 9,
+      "plan": "Seq Scan on room_inventory",
+      "plan_before": "Index Scan using idx_room_inventory_property_date"
+    }
+  ],
+  "schema_changes": [
+    {
+      "id": "S1",
+      "ts": "2026-11-18T09:31:00Z",
+      "migration": "0052_inventory_filters",
+      "statement": "DROP INDEX idx_room_inventory_property_date",
+      "applied_by": "availability-api startup"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "D1",
+    "ts": "2026-11-14T10:15:00Z",
+    "service": "loyalty-api",
+    "type": "config",
+    "version": "cfg-311",
+    "change": "Feature-flag text change",
+    "includes_migrations": []
+  }
+]

@@ -1,0 +1,1 @@
+{"mcpServers":{"incident-evidence":{"command":"python","args":["${workspaceFolder}/mcp/evidence_server.py"]}}}

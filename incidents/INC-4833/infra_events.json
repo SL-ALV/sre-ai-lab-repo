@@ -1,0 +1,20 @@
+[
+  {
+    "id": "E1",
+    "ts": "2026-11-18T09:35:00Z",
+    "kind": "Normal",
+    "reason": "HPAScaled",
+    "object": "deployment/availability-api",
+    "node": null,
+    "message": "HPA scaled service"
+  },
+  {
+    "id": "E2",
+    "ts": "2026-11-18T09:37:00Z",
+    "kind": "Warning",
+    "reason": "CPUPressure",
+    "node": "ip-10-2-3-11",
+    "object": "node/ip-10-2-3-11",
+    "message": "Node CPU above 90%"
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "D1",
+    "ts": "2026-11-12T14:02:00Z",
+    "service": "reservations-api",
+    "type": "release",
+    "version": "v2.14.0",
+    "change": "Reservation query change",
+    "includes_migrations": [
+      "0047_reservation_lookup"
+    ]
+  }
+]

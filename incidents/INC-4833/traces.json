@@ -1,0 +1,50 @@
+[
+  {
+    "id": "T1",
+    "ts": "2026-11-18T09:35:00Z",
+    "endpoint": "GET /summary",
+    "status": 500,
+    "duration_ms": 3100,
+    "spans": [
+      {
+        "name": "app.handler",
+        "component": "application",
+        "ms": 40
+      },
+      {
+        "name": "db.query",
+        "component": "database",
+        "ms": 2980
+      },
+      {
+        "name": "ingress connect",
+        "component": "infrastructure",
+        "ms": 10
+      }
+    ]
+  },
+  {
+    "id": "T2",
+    "ts": "2026-11-18T09:36:00Z",
+    "endpoint": "GET /summary",
+    "status": 500,
+    "duration_ms": 3100,
+    "spans": [
+      {
+        "name": "app.handler",
+        "component": "application",
+        "ms": 40
+      },
+      {
+        "name": "db.query",
+        "component": "database",
+        "ms": 2940
+      },
+      {
+        "name": "ingress connect",
+        "component": "infrastructure",
+        "ms": 10
+      }
+    ]
+  }
+]

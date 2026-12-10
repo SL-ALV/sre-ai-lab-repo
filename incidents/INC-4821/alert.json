@@ -1,0 +1,12 @@
+{
+  "incident_id": "INC-4821",
+  "service": "reservations-api",
+  "environment": "prod-training",
+  "severity": "SEV2",
+  "fired_at": "2026-11-12T14:07:00Z",
+  "title": "reservations-api 5xx above 5% and latency elevated",
+  "dependencies": [
+    "PostgreSQL",
+    "Kubernetes"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "engine": "PostgreSQL 15",
+  "instance": "loyalty-db-primary",
+  "pool": {
+    "id": "pool",
+    "max_connections_app": 30,
+    "peak_in_use": 9,
+    "waiting_requests_peak": 0,
+    "saturated_from": null
+  },
+  "replication_lag_s": 0.4,
+  "locks": [],
+  "slow_queries": [],
+  "schema_changes": []
+}

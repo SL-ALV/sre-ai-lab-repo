@@ -1,0 +1,12 @@
+{
+  "incident_id": "INC-4822",
+  "service": "loyalty-api",
+  "environment": "prod-training",
+  "severity": "SEV2",
+  "fired_at": "2026-11-14T10:14:00Z",
+  "title": "loyalty-api 5xx above 5% and latency elevated",
+  "dependencies": [
+    "PostgreSQL",
+    "Kubernetes"
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "E1",
+    "ts": "2026-11-14T10:08:00Z",
+    "kind": "Warning",
+    "reason": "MemoryPressure",
+    "node": "ip-10-2-5-21",
+    "object": "node/ip-10-2-5-21",
+    "message": "Unbounded batch job consuming memory"
+  },
+  {
+    "id": "E2",
+    "ts": "2026-11-14T10:11:40Z",
+    "kind": "Warning",
+    "reason": "Evicted",
+    "node": "ip-10-2-5-21",
+    "object": "pod/loyalty-api-0",
+    "message": "Evicted pod due to memory pressure"
+  },
+  {
+    "id": "E3",
+    "ts": "2026-11-14T10:11:50Z",
+    "kind": "Warning",
+    "reason": "Evicted",
+    "node": "ip-10-2-5-21",
+    "object": "pod/loyalty-api-1",
+    "message": "Evicted pod due to memory pressure"
+  },
+  {
+    "id": "E4",
+    "ts": "2026-11-14T10:12:00Z",
+    "kind": "Warning",
+    "reason": "Evicted",
+    "node": "ip-10-2-5-21",
+    "object": "pod/loyalty-api-2",
+    "message": "Evicted pod due to memory pressure"
+  }
+]
