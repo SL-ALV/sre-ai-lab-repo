@@ -137,5 +137,57 @@ class JudgeTests(unittest.TestCase):
         self.assertTrue(d.invalid_evidence)
 
 
+class LoopTests(unittest.TestCase):
+
+    def setUp(self):
+        # Temporary lessons file so tests never pollute memory/.
+        import tempfile, os
+        self._tmp = tempfile.NamedTemporaryFile(suffix='.json', delete=False)
+        self._tmp.close()
+        os.unlink(self._tmp.name)  # start absent
+        from sre_lab.memory import LessonMemory
+        self.LessonMemory = LessonMemory
+
+    def tearDown(self):
+        import os
+        if os.path.exists(self._tmp.name):
+            os.unlink(self._tmp.name)
+
+    def mem(self, enabled=True):
+        return self.LessonMemory(path=self._tmp.name, enabled=enabled)
+
+    def test_1_inc4821_converges_on_database_in_two(self):
+        from sre_lab.loop import run_diagnosis
+        dx = run_diagnosis(INC, memory=self.mem(enabled=False))
+        self.assertEqual(dx.status, 'converged')
+        self.assertEqual(len(dx.iterations), 2)
+        self.assertEqual(dx.top.category, 'database')
+
+    def test_2_three_revisions_in_iteration_two(self):
+        from sre_lab.loop import run_diagnosis
+        dx = run_diagnosis(INC, memory=self.mem(enabled=False))
+        revised = [f for f in dx.findings_by_iteration[1]
+                   if f.revised_from and f.revised_from != f.kind]
+        self.assertEqual(len(revised), 3)
+
+    def test_3_loop_is_bounded_and_escalates(self):
+        from sre_lab.loop import run_diagnosis
+        dx = run_diagnosis(INC, memory=self.mem(enabled=False), max_iterations=1)
+        self.assertEqual(len(dx.iterations), 1)
+        self.assertEqual(dx.status, 'escalated_low_confidence')
+
+    def test_4_max_iterations_cannot_be_raised(self):
+        from sre_lab.loop import run_diagnosis
+        dx = run_diagnosis(INC, memory=self.mem(enabled=False), max_iterations=99)
+        self.assertLessEqual(len(dx.iterations), 3)
+
+    def test_5_loop_never_writes_a_lesson(self):
+        import os
+        from sre_lab.loop import run_diagnosis
+        run_diagnosis(INC, memory=self.mem(enabled=True))
+        self.assertFalse(os.path.exists(self._tmp.name),
+                         "the loop must not write lessons; only the CLI gate may")
+
+
 if __name__ == '__main__':
     unittest.main()
