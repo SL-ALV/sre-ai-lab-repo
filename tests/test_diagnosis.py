@@ -189,5 +189,50 @@ class LoopTests(unittest.TestCase):
                          "the loop must not write lessons; only the CLI gate may")
 
 
+class ReportTests(unittest.TestCase):
+
+    def _report(self):
+        from sre_lab.loop import run_diagnosis
+        from sre_lab.report import build
+        store = EvidenceStore(INC)
+        dx = run_diagnosis(INC, memory=None)
+        return dx, store, build(dx, store)
+
+    def test_1_report_has_required_sections(self):
+        _, _, r = self._report()
+        for key in ('status', 'model', 'symptom_onset', 'confidence',
+                    'root_cause', 'root_cause_category', 'supporting_evidence',
+                    'conflicts', 'iteration_history', 'recommended_verification',
+                    'proposed_actions', 'human_decision'):
+            self.assertIn(key, r)
+        self.assertEqual(r['root_cause_category'], 'database')
+        self.assertEqual(r['confidence_label'], 'High')
+
+    def test_2_every_proposed_action_requires_human_approval(self):
+        _, _, r = self._report()
+        self.assertTrue(r['proposed_actions'])
+        for a in r['proposed_actions']:
+            self.assertTrue(a['requires_human_approval'])
+            self.assertTrue(a['target'] and a['rationale'] and a['risk'])
+
+    def test_3_markdown_has_no_execution_and_lists_warnings(self):
+        from sre_lab.report import to_markdown
+        _, _, r = self._report()
+        r['human_decision'] = None
+        md = to_markdown(r)
+        self.assertIn('nothing has been executed', md)
+        self.assertIn('require human approval', md)
+        self.assertIn('L0078', md)  # untrusted injection reported
+        self.assertIn('_Pending_', md)
+
+    def test_4_supporting_evidence_all_verifies(self):
+        _, store, r = self._report()
+        from sre_lab.models import EvidenceRef
+        self.assertTrue(r['supporting_evidence'])
+        for e in r['supporting_evidence']:
+            self.assertTrue(store.verify(
+                EvidenceRef(e['source'], e['locator'], e['excerpt'])))
+
+
 if __name__ == '__main__':
     unittest.main()
