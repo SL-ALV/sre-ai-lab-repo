@@ -92,5 +92,50 @@ class AgentTests(unittest.TestCase):
                                 f"{agent.name} cited unverifiable {ref}")
 
 
+class JudgeTests(unittest.TestCase):
+
+    def _first_pass_findings(self):
+        store = EvidenceStore(INC)
+        ctx = AgentContext(onset=ONSET)
+        return store, [ObservabilityAgent().investigate(store, ctx),
+                       ApplicationAgent().investigate(store, ctx),
+                       InfrastructureAgent().investigate(store, ctx),
+                       DatabaseAgent().investigate(store, ctx)]
+
+    def test_1_not_converged_three_requests_and_injection_warning(self):
+        from sre_lab.judge import judge
+        store, findings = self._first_pass_findings()
+        d = judge(findings, store, ONSET, 1)
+        self.assertFalse(d.converged)
+        targets = {r.agent for r in d.requests}
+        self.assertEqual(targets, {'database', 'application', 'infrastructure'})
+        db_req = next(r for r in d.requests if r.agent == 'database')
+        self.assertEqual(set(db_req.focus), {'slow_queries', 'schema_changes'})
+        self.assertTrue(any('L0078' in w for w in d.warnings))
+
+    def test_2_after_onset_cause_is_penalised(self):
+        from sre_lab.judge import judge, AFTER_ONSET_PENALTY
+        store, findings = self._first_pass_findings()
+        d = judge(findings, store, ONSET, 1)
+        infra = next(s for s in d.ranked if s.finding.agent == 'infrastructure')
+        self.assertTrue(infra.after_onset)
+        self.assertLess(infra.score, 0.40)
+
+    def test_3_fabricated_evidence_from_llm_scores_zero(self):
+        """A finding citing a non-existent record (via a real agent run with a fake
+        model) must score 0.0 and not converge."""
+        from sre_lab.judge import judge
+        from sre_lab.models import Finding, EvidenceRef
+        store = EvidenceStore(INC)
+        fabricated = Finding('application', "Release v9.9.9 broke everything", 'cause',
+                             'application', 0.95,
+                             [EvidenceRef('deploys', 'D9', 'v9.9.9')],
+                             '2026-11-12T14:00:00Z')
+        d = judge([fabricated], store, ONSET, 1)
+        self.assertEqual(d.ranked[0].score, 0.0)
+        self.assertFalse(d.converged)
+        self.assertTrue(d.invalid_evidence)
+
+
 if __name__ == '__main__':
     unittest.main()
